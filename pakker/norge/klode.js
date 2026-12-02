@@ -4,6 +4,7 @@
 // Fylkesgrenser: Kartverket (CC BY 4.0), via github.com/robhop/fylker-og-kommuner.
 import { LAND, landEtterId, LANDENE, byerILand } from './land.js';
 import { erLaast, erStengt, innst } from '#motor/felles.js';
+import { lettKlode } from '#motor/klode-ytelse.js';
 // Valgfrie «Vårt sted»-steder vises bare når læreren har åpnet dem (merket med 🏠).
 const vises = (b, spill, i) => !b.valgfri || (spill && !erStengt(b.id, i));
 
@@ -77,7 +78,7 @@ export async function lagKlode(el, valg = {}) {
 
   globe.globeMaterial().color.set(FARGER.hav);
   globe.controls().autoRotate = false;          // Norge skal bli liggende i midten
-  globe.controls().enableZoom = true;
+  lettKlode(globe, el, { zoom: valg.zoom !== false });   // hviler når den ikke synes, zoom først etter trykk
   globe.controls().minDistance = 108;           // ikke zoome helt ned i bakken
   globe.pointOfView(SENTRUM, 0);
 

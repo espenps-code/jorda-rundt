@@ -4,6 +4,7 @@
 // Region borders: Office for National Statistics (Open Government Licence v3.0), simplified. Contains OS data © Crown copyright.
 import { LAND, landEtterId, LANDENE, byerILand } from './land.js';
 import { erLaast, erStengt, innst } from '#motor/felles.js';
+import { lettKlode } from '#motor/klode-ytelse.js';
 // (valgfri is not used in this game, but the map code is shared with Norge rundt)
 const vises = (b, spill, i) => !b.valgfri || (spill && !erStengt(b.id, i));
 
@@ -77,7 +78,7 @@ export async function lagKlode(el, valg = {}) {
 
   globe.globeMaterial().color.set(FARGER.hav);
   globe.controls().autoRotate = false;          // Norge skal bli liggende i midten
-  globe.controls().enableZoom = true;
+  lettKlode(globe, el, { zoom: valg.zoom !== false });   // hviler når den ikke synes, zoom først etter trykk
   globe.controls().minDistance = 104;           // do not zoom all the way into the ground
   globe.pointOfView(SENTRUM, 0);
 

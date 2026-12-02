@@ -444,8 +444,7 @@ import { lagKlode } from '#pakke/klode.js';
 const el = document.getElementById('klode');
 const ikkeAnimasjon = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try {
-  const k = await lagKlode(el, { autoRoter: !ikkeAnimasjon });
-  k.globe.controls().enableZoom = false;
+  const k = await lagKlode(el, { autoRoter: !ikkeAnimasjon, zoom: false });
   k.globe.controls().autoRotateSpeed = 0.6;
   k.globe.pointOfView({ lat: 30, lng: 20, altitude: 2.2 });
   k.oppdater({});

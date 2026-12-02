@@ -4,6 +4,7 @@
 // State borders: US Census Bureau (public domain), via the us-atlas project – simplified (stater.json).
 import { LAND, landEtterId } from './land.js';
 import { erLaast, erStengt, innst } from '#motor/felles.js';
+import { lettKlode } from '#motor/klode-ytelse.js';
 
 const KART_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
 const STAT_URL = new URL('./stater.json', import.meta.url).href;
@@ -64,7 +65,7 @@ export async function lagKlode(el, valg = {}) {
 
   globe.globeMaterial().color.set(FARGER.hav);
   globe.controls().autoRotate = false;          // the USA stays in the middle
-  globe.controls().enableZoom = true;
+  lettKlode(globe, el, { zoom: valg.zoom !== false });   // hviler når den ikke synes, zoom først etter trykk
   globe.controls().minDistance = 112;
   globe.pointOfView(SENTRUM, 0);
 

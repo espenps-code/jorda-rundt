@@ -2,6 +2,7 @@
 // Land som eies, fargelegges i gruppas farge. Små land som ikke synes som flater, får en prikk.
 import { LAND, landEtterId } from './land.js';
 import { erLaast, erStengt, innst } from '#motor/felles.js';
+import { lettKlode } from '#motor/klode-ytelse.js';
 
 const KART_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
 const NUM_TIL_ID = Object.fromEntries(LAND.map((l) => [l.numerisk, l.id]));
@@ -67,7 +68,7 @@ export async function lagKlode(el, valg = {}) {
   globe.globeMaterial().color.set(FARGER.hav);
   globe.controls().autoRotate = !!valg.autoRoter;
   globe.controls().autoRotateSpeed = 0.35;
-  globe.controls().enableZoom = true;
+  lettKlode(globe, el, { zoom: valg.zoom !== false });   // hviler når den ikke synes, zoom først etter trykk
 
   // hold størrelsen i takt med boksen
   const tilpass = () => globe.width(el.clientWidth).height(el.clientHeight);
